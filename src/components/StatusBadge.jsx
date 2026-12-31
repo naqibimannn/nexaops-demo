@@ -1,58 +1,42 @@
 import React from 'react';
 
 const STATUS_STYLES = {
+  // Inventory
+  Available: 'bg-[#E7F8EE] text-[#15803D] dark:bg-emerald-500/15 dark:text-emerald-400',
+  'Out of Stock': 'bg-[#FEECEB] text-[#DC2626] dark:bg-rose-500/15 dark:text-rose-400',
   // Customers
-  VIP: 'bg-indigo-50 text-indigo-700 border-indigo-200/80 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30',
-  Active: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30',
-  Lead: 'bg-amber-50 text-amber-700 border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30',
-  Inactive: 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700',
+  VIP: 'bg-[#EDF4FF] text-[#1A66FF] dark:bg-blue-500/15 dark:text-blue-400',
+  Active: 'bg-[#E7F8EE] text-[#15803D] dark:bg-emerald-500/15 dark:text-emerald-400',
+  Lead: 'bg-[#FEF5E7] text-[#B45309] dark:bg-amber-500/15 dark:text-amber-400',
+  Inactive: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400',
   // Invoices
-  Paid: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30',
-  Pending: 'bg-amber-50 text-amber-700 border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30',
-  Overdue: 'bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30',
+  Paid: 'bg-[#E7F8EE] text-[#15803D] dark:bg-emerald-500/15 dark:text-emerald-400',
+  Pending: 'bg-[#FEF5E7] text-[#B45309] dark:bg-amber-500/15 dark:text-amber-400',
+  Overdue: 'bg-[#FEECEB] text-[#DC2626] dark:bg-rose-500/15 dark:text-rose-400',
   // Orders
-  New: 'bg-sky-50 text-sky-700 border-sky-200/80 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-500/30',
-  'In Progress': 'bg-indigo-50 text-indigo-700 border-indigo-200/80 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30',
-  Review: 'bg-amber-50 text-amber-700 border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30',
-  Completed: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30',
+  New: 'bg-[#EDF4FF] text-[#1A66FF] dark:bg-blue-500/15 dark:text-blue-400',
+  'In Progress': 'bg-[#EDF4FF] text-[#1A66FF] dark:bg-blue-500/15 dark:text-blue-400',
+  Review: 'bg-[#FEF5E7] text-[#B45309] dark:bg-amber-500/15 dark:text-amber-400',
+  Completed: 'bg-[#E7F8EE] text-[#15803D] dark:bg-emerald-500/15 dark:text-emerald-400',
   // Priority
-  High: 'bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30',
-  Medium: 'bg-amber-50 text-amber-700 border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30',
-  Low: 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700',
+  High: 'bg-[#FEECEB] text-[#DC2626] dark:bg-rose-500/15 dark:text-rose-400',
+  Medium: 'bg-[#FEF5E7] text-[#B45309] dark:bg-amber-500/15 dark:text-amber-400',
+  Low: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400',
   // Roles
-  Admin: 'bg-indigo-50 text-indigo-700 border-indigo-200/80 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30',
-  Manager: 'bg-violet-50 text-violet-700 border-violet-200/80 dark:bg-violet-500/15 dark:text-violet-300 dark:border-violet-500/30',
-  Staff: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+  Admin: 'bg-[#EDF4FF] text-[#1A66FF] dark:bg-blue-500/15 dark:text-blue-400',
+  Manager: 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200',
+  Staff: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400',
 };
 
-const DOT_STYLES = {
-  VIP: 'bg-indigo-500',
-  Active: 'bg-emerald-500',
-  Paid: 'bg-emerald-500',
-  Completed: 'bg-emerald-500',
-  Lead: 'bg-amber-500',
-  Pending: 'bg-amber-500',
-  Review: 'bg-amber-500',
-  Overdue: 'bg-rose-500',
-  High: 'bg-rose-500',
-  New: 'bg-sky-500',
-  'In Progress': 'bg-indigo-500',
-  Inactive: 'bg-slate-400',
-  Medium: 'bg-amber-500',
-  Low: 'bg-slate-400',
-};
-
-export default function StatusBadge({ status, showDot = true, className = '' }) {
+export default function StatusBadge({ status, className = '' }) {
   const style =
     STATUS_STYLES[status] ||
-    'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700';
-  const dot = DOT_STYLES[status];
+    'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap ${style} ${className}`}
+      className={`inline-flex items-center justify-center rounded-md px-2.5 py-1 text-[11px] font-medium leading-none whitespace-nowrap ${style} ${className}`}
     >
-      {showDot && dot && <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />}
       {status}
     </span>
   );
