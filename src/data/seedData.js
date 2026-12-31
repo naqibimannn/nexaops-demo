@@ -45,7 +45,7 @@ export const INITIAL_SEED_DATA = {
   },
   profile: {
     firstName: 'Naqib',
-    lastName: 'Azhar',
+    lastName: 'Iman',
     email: 'naqib@kankystore.my',
     phone: '+60 12-409 8821',
     gender: 'Male',
@@ -524,7 +524,7 @@ export const INITIAL_SEED_DATA = {
   team: [
     {
       id: 'TM-01',
-      name: 'Naqib Azhar',
+      name: 'Naqib Iman',
       email: 'naqib@kankystore.my',
       role: 'Admin',
       department: 'Executive & Product',

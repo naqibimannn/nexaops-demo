@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { INITIAL_SEED_DATA } from '../data/seedData';
 
-const STORAGE_KEY = 'nexaops_demo_state_v2';
+const STORAGE_KEY = 'nexaops_demo_state_v3';
 
 const AppContext = createContext(null);
 
